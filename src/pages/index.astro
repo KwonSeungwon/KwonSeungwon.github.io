@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import { SITE } from '../consts.mjs';
+import { url, publishedSorted } from '../utils.mjs';
+
+const posts = publishedSorted(await getCollection('posts'));
+const recent = posts.slice(0, 10);
+---
+<BaseLayout narrow>
+  <section class="intro">
+    <h1>{SITE.title}</h1>
+    <p>{SITE.description}</p>
+  </section>
+
+  <div class="section-head">
+    <h2>최근 글</h2>
+    <a href={url('/posts')}>전체 {posts.length}편 →</a>
+  </div>
+
+  {recent.length > 0 ? (
+    <PostList posts={recent} />
+  ) : (
+    <p class="muted">
+      아직 글이 없습니다. <code>src/content/posts/</code> 에 마크다운을 추가하거나,
+      <code>npm run import:tistory</code> 로 티스토리 백업을 가져오세요.
+    </p>
+  )}
+</BaseLayout>
+
+<style>
+  .intro { margin-bottom: 3.25rem; }
+  .intro h1 {
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.25;
+  }
+  .intro p { margin-top: 0.75rem; color: var(--fg-muted); }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  .section-head h2 { font-size: var(--text-sm); font-weight: 650; color: var(--fg-muted); }
+  .section-head a { font-size: var(--text-sm); color: var(--fg-muted); text-decoration: none; }
+  .section-head a:hover { color: var(--accent); }
+</style>

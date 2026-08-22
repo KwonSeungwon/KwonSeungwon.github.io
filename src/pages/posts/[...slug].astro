@@ -1,0 +1,114 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import { SITE } from '../../consts.mjs';
+import { url, formatDate, isoDate, readingTime, slugify } from '../../utils.mjs';
+
+export async function getStaticPaths() {
+  const { getCollection } = await import('astro:content');
+  const { publishedSorted } = await import('../../utils.mjs');
+  const posts = publishedSorted(await getCollection('posts'));
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      newer: i > 0 ? posts[i - 1] : null,
+      older: i < posts.length - 1 ? posts[i + 1] : null,
+    },
+  }));
+}
+
+const { post, newer, older } = Astro.props;
+const { Content, headings } = await render(post);
+const mins = readingTime(post.body ?? '');
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: isoDate(post.data.pubDate),
+  dateModified: isoDate(post.data.updatedDate ?? post.data.pubDate),
+  author: { '@type': 'Person', name: SITE.author },
+  keywords: post.data.tags.join(', '),
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site ?? 'http://localhost').toString(),
+};
+---
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  image={post.data.heroImage}
+  type="article"
+  publishedTime={isoDate(post.data.pubDate)}
+  modifiedTime={isoDate(post.data.updatedDate ?? post.data.pubDate)}
+  narrow
+>
+  <set:html slot="head" value={`<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`} />
+
+  <article>
+    <header class="post-header">
+      <h1>{post.data.title}</h1>
+      <div class="post-header__meta">
+        <a href={url(`/categories/${slugify(post.data.category)}`)}>{post.data.category}</a>
+        <span aria-hidden="true">·</span>
+        <time datetime={isoDate(post.data.pubDate)}>{formatDate(post.data.pubDate)}</time>
+        <span aria-hidden="true">·</span>
+        <span>{mins}분</span>
+        {post.data.updatedDate && (
+          <>
+            <span aria-hidden="true">·</span>
+            <span class="muted">{formatDate(post.data.updatedDate)} 수정</span>
+          </>
+        )}
+      </div>
+      {post.data.tags.length > 0 && (
+        <div class="post-header__tags">
+          {post.data.tags.map((t) => (
+            <a class="tag" href={url(`/tags/${slugify(t)}`)}>{t}</a>
+          ))}
+        </div>
+      )}
+    </header>
+
+    <TableOfContents headings={headings} />
+
+    <div class="prose" id="post-body">
+      <Content />
+    </div>
+
+    <footer class="post-footer">
+      {post.data.originalUrl && (
+        <p class="origin-note">
+          이 글은 <a href={post.data.originalUrl} rel="noopener nofollow">티스토리</a>에서 옮겨온 글입니다.
+        </p>
+      )}
+      <nav class="post-nav" aria-label="이전·다음 글">
+        {older ? (
+          <a href={url(`/posts/${older.id}`)}>
+            <span class="post-nav__label">이전 글</span>
+            <span class="post-nav__title">{older.data.title}</span>
+          </a>
+        ) : <span />}
+        {newer ? (
+          <a class="post-nav__next" href={url(`/posts/${newer.id}`)}>
+            <span class="post-nav__label">다음 글</span>
+            <span class="post-nav__title">{newer.data.title}</span>
+          </a>
+        ) : <span />}
+      </nav>
+    </footer>
+  </article>
+</BaseLayout>
+
+<script is:inline>
+  /* 넓은 표는 가로 스크롤 컨테이너로 감싼다 */
+  (function () {
+    document.querySelectorAll('#post-body > table').forEach(function (table) {
+      var box = document.createElement('div');
+      box.className = 'table-scroll';
+      table.parentNode.insertBefore(box, table);
+      box.appendChild(table);
+    });
+  })();
+</script>

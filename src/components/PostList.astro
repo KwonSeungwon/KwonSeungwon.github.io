@@ -1,0 +1,34 @@
+---
+import { url, formatDate, isoDate } from '../utils.mjs';
+
+/** posts: CollectionEntry<'posts'>[] , showYear: 연도 구분선 표시 여부 */
+const { posts, showYear = false } = Astro.props;
+
+let lastYear = null;
+const rows = posts.map((post) => {
+  const year = post.data.pubDate.getFullYear();
+  const newYear = showYear && year !== lastYear;
+  lastYear = year;
+  return { post, year, newYear };
+});
+---
+<ul class="post-list">
+  {rows.map(({ post, year, newYear }) => (
+    <>
+      {newYear && <li class="year-mark" aria-hidden="true">{year}</li>}
+      <li class="post-item" data-title={post.data.title.toLowerCase()}
+          data-tags={post.data.tags.join(' ').toLowerCase()}
+          data-category={post.data.category.toLowerCase()}>
+        <a href={url(`/posts/${post.id}`)}>
+          <div class="post-item__meta">
+            <span class="post-item__cat">{post.data.category}</span>
+            <span aria-hidden="true">·</span>
+            <time datetime={isoDate(post.data.pubDate)}>{formatDate(post.data.pubDate)}</time>
+          </div>
+          <h2 class="post-item__title">{post.data.title}</h2>
+          {post.data.description && <p class="post-item__desc">{post.data.description}</p>}
+        </a>
+      </li>
+    </>
+  ))}
+</ul>

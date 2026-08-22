@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
+
+export async function getStaticPaths() {
+  const { getCollection } = await import('astro:content');
+  const { publishedSorted, slugify } = await import('../../utils.mjs');
+  const posts = publishedSorted(await getCollection('posts'));
+  const groups = new Map();
+  for (const p of posts) {
+    for (const t of p.data.tags) {
+      const key = slugify(t);
+      if (!key) continue;
+      if (!groups.has(key)) groups.set(key, { name: t, posts: [] });
+      groups.get(key).posts.push(p);
+    }
+  }
+  return [...groups.entries()].map(([tag, g]) => ({
+    params: { tag },
+    props: { name: g.name, posts: g.posts },
+  }));
+}
+
+const { name, posts } = Astro.props;
+---
+<BaseLayout title={`태그: ${name}`} description={`#${name} 태그가 붙은 글 ${posts.length}편`} narrow>
+  <div class="page-head">
+    <h1>#{name}</h1>
+    <p>{posts.length}편</p>
+  </div>
+  <PostList posts={posts} showYear />
+</BaseLayout>

@@ -1,0 +1,25 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../consts.mjs';
+
+const { title, description, image, type, publishedTime, modifiedTime, narrow = false } = Astro.props;
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <BaseHead {title} {description} {image} {type} {publishedTime} {modifiedTime} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a href="#main" class="sr-only">본문으로 건너뛰기</a>
+    <Header />
+    <main id="main">
+      <div class={narrow ? 'wrap wrap--narrow' : 'wrap'}>
+        <slot />
+      </div>
+    </main>
+    <Footer />
+  </body>
+</html>

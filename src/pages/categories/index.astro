@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { url, publishedSorted, slugify } from '../../utils.mjs';
+
+const posts = publishedSorted(await getCollection('posts'));
+const map = new Map();
+for (const p of posts) {
+  const c = p.data.category || 'etc';
+  map.set(c, (map.get(c) ?? 0) + 1);
+}
+const categories = [...map.entries()].sort((a, b) => b[1] - a[1]);
+---
+<BaseLayout title="카테고리" description="주제별 글 모음" narrow>
+  <div class="page-head">
+    <h1>카테고리</h1>
+    <p>{categories.length}개</p>
+  </div>
+  <ul class="cat-list">
+    {categories.map(([name, count]) => (
+      <li>
+        <a href={url(`/categories/${slugify(name)}`)}>
+          <span>{name}</span>
+          <span class="muted">{count}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>
+
+<style>
+  .cat-list { list-style: none; padding: 0; }
+  .cat-list li { border-bottom: 1px solid var(--border-soft); }
+  .cat-list li:first-child { border-top: 1px solid var(--border-soft); }
+  .cat-list a {
+    display: flex; justify-content: space-between; gap: 1rem;
+    padding: 0.9rem 0; text-decoration: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .cat-list a:hover { color: var(--accent); }
+</style>

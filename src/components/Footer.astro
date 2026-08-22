@@ -1,0 +1,14 @@
+---
+import { SITE } from '../consts.mjs';
+import { url } from '../utils.mjs';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <span>© {year} {SITE.author}</span>
+    <span class="muted">·</span>
+    <a href={url('/rss.xml')}>RSS</a>
+    {SITE.social.github && <a href={SITE.social.github} rel="me noopener">GitHub</a>}
+    <span style="margin-left:auto" class="muted">Built with Astro</span>
+  </div>
+</footer>

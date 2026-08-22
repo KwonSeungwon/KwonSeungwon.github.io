@@ -1,0 +1,17 @@
+---
+import { url } from '../utils.mjs';
+const { headings = [] } = Astro.props;
+const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+{items.length >= 3 && (
+  <details class="toc" open>
+    <summary>목차</summary>
+    <ol>
+      {items.map((h) => (
+        <li data-depth={h.depth}>
+          <a href={`#${h.slug}`}>{h.text}</a>
+        </li>
+      ))}
+    </ol>
+  </details>
+)}

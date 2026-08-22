@@ -1,0 +1,20 @@
+# build
+dist/
+.astro/
+.output/
+
+# deps
+node_modules/
+
+# env
+.env
+.env.production
+
+# editor / os
+.DS_Store
+.vscode/
+.idea/
+*.log
+
+# 티스토리 백업 원본(용량 큼) — 필요하면 주석 해제
+backup/*.xml
