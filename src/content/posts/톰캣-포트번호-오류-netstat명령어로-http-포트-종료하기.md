@@ -20,11 +20,11 @@ originalUrl: "https://www-swpro-com.tistory.com/26"
 
 명령어를 실행하면 다음과 같은 화면을 볼 수 있다.
 
-![](https://blog.kakaocdn.net/dna/xeZDN/btqEfYJw91N/AAAAAAAAAAAAAAAAAAAAAHCn_ElFkNHmRx3ut_EDEYNmf9ibuRXn6TX22_-kaenB/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1788188399&allow_ip=&allow_referer=&signature=Ll4lm%2FygpQrM2eI0ABROnWqCkuk%3D)
+![](/images/톰캣-포트번호-오류-netstat명령어로-http-포트-종료하기/01.png)
 
 여기서 충돌메세지에 표시되는 포트번호를 찾아서... <strong>taskkill /f /pid pid번호</strong>형식으로 명령어를 날려주면..
 
-![](https://blog.kakaocdn.net/dna/eBVedp/btqEeXYCp20/AAAAAAAAAAAAAAAAAAAAAKAtmS6Z_JnrucTUJkHHcxZOENbbfJLTvQNIMt6OoH18/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1788188399&allow_ip=&allow_referer=&signature=vnpsu9vnc0iJ%2B4lTdg21bH4edko%3D)
+![](/images/톰캣-포트번호-오류-netstat명령어로-http-포트-종료하기/02.png)
 
 해당 포트를 가진 프로세스가 종료된다.
 

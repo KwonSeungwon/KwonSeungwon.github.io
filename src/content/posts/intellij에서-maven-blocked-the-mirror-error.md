@@ -12,7 +12,7 @@ originalUrl: "https://www-swpro-com.tistory.com/76"
 
 인텔리제이에서 메이븐을 빌드 하던 도중 다음과 같은 에러메세지가 나왔다.
 
-![오류로그](https://blog.kakaocdn.net/dna/JT0Nx/btrrdnaUwl3/AAAAAAAAAAAAAAAAAAAAAIHfKdbwlbN11C6HuBFau46YEnkoPpVRwSYxtA4ckGCm/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1788188399&allow_ip=&allow_referer=&signature=IkzI72jT7dC3OCBinvI2TITfpX0%3D)
+![오류로그](/images/intellij에서-maven-blocked-the-mirror-error/01.png)
 *오류로그*
 
 대충 해석해보니 [메이븐 릴리즈 3.81](https://maven.apache.org/docs/3.8.1/release-notes.html#cve-2021-26291)을 확인해보니 HTTP를 사용하는 사용자지정 레포지토리는 공격에 취약점이 있어 HTTP로 호출하는 것은 막게되었다고 설명되있었다.(**CVE-2021-26291**)
@@ -21,7 +21,7 @@ originalUrl: "https://www-swpro-com.tistory.com/76"
 
 ※ 해결방법 : <strong>File -> Settings -> Build, Execution, Deployment -> Build Tools -> Maven -> Maven home path를 Use Maven wrapper</strong>로 변경
 
-![설정화면](https://blog.kakaocdn.net/dna/XhsQp/btrrbSQxQep/AAAAAAAAAAAAAAAAAAAAAC-X4t9k99bXnBAHUt9KUBPHjbFTEBWsm3gIznD2RTXK/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1788188399&allow_ip=&allow_referer=&signature=eAFf1yJYG3cFmwWKUwaR6INGAhc%3D)
+![설정화면](/images/intellij에서-maven-blocked-the-mirror-error/02.png)
 *설정화면*
 
 설정해주니 정상적으로 메이븐이 빌드가 되었다.

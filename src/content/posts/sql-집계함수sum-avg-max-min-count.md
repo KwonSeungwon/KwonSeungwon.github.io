@@ -27,7 +27,7 @@ select sum(slary) '합계', avg(slary) '평균', max(slary) '최대값', min(sla
 
 위 쿼리문을 실행하면 다음결과가 출력된다.
 
-![](https://blog.kakaocdn.net/dna/ULo6a/btqDzDmk0Eq/AAAAAAAAAAAAAAAAAAAAAANZVfcqoLdZkLGkwMTWEKAQjciFSW6EHmHz8TdlY9qA/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1788188399&allow_ip=&allow_referer=&signature=4RIt3R%2BLlayz%2BZ77yZaM8uSDxPI%3D)
+![](/images/sql-집계함수sum-avg-max-min-count/01.png)
 
 이렇게보면 굉장히 간단한 것 같지만, 기본적으로 집계결과만 조회하는 경우는 잘 없기때문에 보통 집계함수는 <strong>GROUP BY</strong>절과 함께 사용하게 된다.
 

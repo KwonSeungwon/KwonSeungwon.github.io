@@ -20,16 +20,16 @@ originalUrl: "https://www-swpro-com.tistory.com/44"
 
 오븐 페이지에 들어가게 되면 다음과 같은 화면이 나오고 여기서 새로운 프로젝트 만들기를 누르면
 
-![](https://blog.kakaocdn.net/dna/ljgYN/btqHmyPiqoi/AAAAAAAAAAAAAAAAAAAAAA3atcGV84UqFeLrl8tttn16bt13FqoIadoU61Ibr5OO/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1788188399&allow_ip=&allow_referer=&signature=jfWRYr5x1UNAOjczo2R2jc0BU5Y%3D)
+![](/images/스토리보드-툴-카카오-oven오븐-사용기/01.png)
 
 설정창이 나오게 되는데, 여기서 대충 설정한 다음 작업을 시작할 수 있다.
 
-![기본 설정들을 선택 한다음 새로운 프로젝트 만들기를 누르면 된다.](https://blog.kakaocdn.net/dna/bcRpJL/btqHbZ1woOp/AAAAAAAAAAAAAAAAAAAAAO_XgwDTt7EML0djMBhNDdE17cTrm-4uS0qV744MxhWC/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1788188399&allow_ip=&allow_referer=&signature=jBwtUDFBWkls4GvYv1qceUiSz4g%3D)
+![기본 설정들을 선택 한다음 새로운 프로젝트 만들기를 누르면 된다.](/images/스토리보드-툴-카카오-oven오븐-사용기/02.png)
 *기본 설정들을 선택 한다음 새로운 프로젝트 만들기를 누르면 된다.*
 
 새로운 프로젝트 만들기를 누르면 프로젝트가 생성되고, 생성된 프로젝트를 들어가면 다음과 같은 화면을 만날 수 있다.
 
-![](https://blog.kakaocdn.net/dna/rjwNg/btqHq1iDWU8/AAAAAAAAAAAAAAAAAAAAAHfSeNR1ZepeW33OW5Wb3P5znsukBfCacxlI2WlyM-zO/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1788188399&allow_ip=&allow_referer=&signature=b8%2FEnXGQtkeRMv4k9sTfiWb15%2Fk%3D)
+![](/images/스토리보드-툴-카카오-oven오븐-사용기/03.png)
 
 전체적인 구성은 파워포인트, 파워포인트 목업과 흡사한 느낌이고, 사용법은 우측의 메뉴들을 드래그 & 드롭으로 사용할 수 있다. 언뜻 봤을 때에는 메뉴들이 부실하다 라는 생각이 들긴 하지만, 막상 사용해보면 사용하는데에 무리는 없다.
 

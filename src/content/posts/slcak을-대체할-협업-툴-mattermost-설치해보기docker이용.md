@@ -56,7 +56,7 @@ docker run --name mattermost-preview -d --publish 8065:8065 --add-host dockerhos
 
 이후 설치가 완료되면 url에 localhost:포트번호를 입력하면 다음화면이 뜬다.
 
-![](https://blog.kakaocdn.net/dna/bMXtTA/btqFgxS5NhN/AAAAAAAAAAAAAAAAAAAAAOWtwgruL9mXbej82_O0-tB-Q4CSDx2xwGj8IekWpXqU/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1788188399&allow_ip=&allow_referer=&signature=yIlS4A%2FoWY9UlSjcPHfebktfIlU%3D)
+![](/images/slcak을-대체할-협업-툴-mattermost-설치해보기docker이용/01.png)
 
 + 추가적으로 mattermost를 서비스로 등록하고 서버가 시작 될 떄 실행되게 하려면 다음 과정을 수행하면 된다.
 

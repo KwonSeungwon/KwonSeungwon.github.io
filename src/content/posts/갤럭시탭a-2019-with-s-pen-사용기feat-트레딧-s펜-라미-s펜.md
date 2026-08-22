@@ -16,7 +16,7 @@ originalUrl: "https://www-swpro-com.tistory.com/29"
 
 결심이 서자마자 바로 구매했다.
 
-![내돈주고 샀다.jpg](https://blog.kakaocdn.net/dna/bmSAzt/btqEtEK0rVv/AAAAAAAAAAAAAAAAAAAAANQs-IPCObP3fEVbs0EI3PNNRCXAnud4L2Kduy4C6Exf/img.jpg?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1788188399&allow_ip=&allow_referer=&signature=s0AvH92Z9iTfBYYQNnLEI15DSb4%3D)
+![내돈주고 샀다.jpg](/images/갤럭시탭a-2019-with-s-pen-사용기feat-트레딧-s펜-라미-s펜/01.jpg)
 *내돈주고 샀다.jpg*
 
 케이스, 종이질감필름, 트레딧 S펜까지 구매했고 금액은 약 32만원 가량 쓴 것 같다.

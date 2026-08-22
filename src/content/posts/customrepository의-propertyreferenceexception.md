@@ -12,7 +12,7 @@ originalUrl: "https://www-swpro-com.tistory.com/88"
 
 발생했던 오류메시지의 맨 아랫부분은 아래와 같고, 위쪽도 찬찬히 읽어보니 의존성, 빈생성을 실패했다는 걸 알 수 있었다.
 
-![](https://blog.kakaocdn.net/dna/wmZE1/btsc9Sv93Kz/AAAAAAAAAAAAAAAAAAAAAAGRQmnrSem6Bx42hPd1aJVxSXBJhiO55U37yo5kKTjP/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1788188399&allow_ip=&allow_referer=&signature=6jD3CG6mT9ue6QzZNXhqgBw4bgs%3D)
+![](/images/customrepository의-propertyreferenceexception/01.png)
 
 당시 코드 구성은 대략 다음과 같았다.
 

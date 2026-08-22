@@ -33,7 +33,7 @@ class Test {
 
 여기서 한가지 추가로 정리하자면 자바 공식 API문서를 보면 특이한게 하나있는데,
 
-![](https://blog.kakaocdn.net/dna/1CiHw/btqDw5iqaE4/AAAAAAAAAAAAAAAAAAAAAIgS3bhWn2lYinWgXyCQvXeM9FExdvm17r-BrIsudBoP/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1788188399&allow_ip=&allow_referer=&signature=p24W9qxYMzAyF0iK3C56caSQwMU%3D)
+![](/images/java-문자열-자르기split/01.png)
 
 split의 파라미터에 조건외에 정수형 값을 추가할 수 있다는 점이다. 저 파라미터를 전달함으로써 얻을 수 있는 결과는 내식대로 표현하자면 정수형 파라미터의 개수 = 리턴되는 배열의 개수라고 할 수 있겠다. 이걸 코드로 정리하면 다음과 같다.
 
