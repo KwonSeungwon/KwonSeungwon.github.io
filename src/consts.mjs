@@ -9,7 +9,7 @@ export const SITE = {
   description: '백엔드 개발자의 기록. 서버, 데이터베이스, 그리고 매일의 삽질.',
   author: 'winy.vic',
   // TODO: 본인 GitHub Pages 주소로 변경
-  url: 'https://username.github.io',
+  url: 'https://kwonseungwon.github.io',
   base: '/',
   locale: 'ko-KR',
   postsPerPage: 12,
@@ -20,8 +20,8 @@ export const SITE = {
     { label: '소개', href: '/about' },
   ],
   social: {
-    github: 'https://github.com/username',
-    email: 'you@example.com',
+    github: 'https://github.com/KwonSeungwon',
+    email: '',
   },
 
   /**
@@ -39,7 +39,7 @@ export const SITE = {
    */
   giscus: {
     enabled: false,
-    repo: '<username>/<repo>',
+    repo: 'KwonSeungwon/KwonSeungwon.github.io',
     repoId: '',
     category: 'Announcements',
     categoryId: '',
