@@ -106,6 +106,28 @@ node scripts/tistory-to-md.mjs ~/Downloads/blog.xml --download
 
 변환이 끝나면 `redirects.json` 이 생깁니다. 기존 티스토리 URL(`/412`) → 새 경로(`/posts/...`) 매핑이라, 나중에 도메인을 옮길 때 리다이렉트 설정에 씁니다.
 
+## 브라우저 수집 JSON 으로 이관 (백업 XML 대안)
+
+티스토리 백업 XML 없이, 공개된 블로그를 브라우저로 순회해 수집한 JSON 으로도 이관할 수 있습니다.
+
+```bash
+node scripts/import-json.mjs swpro-posts.json --clean
+```
+
+| 옵션 | 설명 |
+|---|---|
+| `--out <dir>` | 출력 경로 (기본 `src/content/posts`) |
+| `--slug id\|title\|hybrid` | URL slug 생성 방식 (기본 `title`) |
+| `--clean` | 기존 마크다운을 지우고 새로 씀 |
+
+변환 후 본문 이미지는 아직 티스토리 CDN 을 가리킵니다. 로컬로 내려받으려면:
+
+```bash
+node scripts/localize-images.mjs
+```
+
+실패한 이미지는 원본 URL 을 그대로 두므로 여러 번 돌려도 안전합니다.
+
 ## 구조
 
 ```
