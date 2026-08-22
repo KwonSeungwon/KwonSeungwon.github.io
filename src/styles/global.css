@@ -499,7 +499,30 @@ main { flex: 1 0 auto; padding-block: 3rem 5rem; }
 .pagination a { text-decoration: none; color: var(--fg-muted); }
 .pagination a:hover { color: var(--accent); }
 
-/* --- 14. 유틸 ------------------------------------------------------------ */
+/* --- 14. 댓글 (giscus) --------------------------------------------------- */
+.comments {
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+.comments__title {
+  font-size: var(--text-sm);
+  font-weight: 650;
+  color: var(--fg-muted);
+  margin-bottom: 1.25rem;
+}
+.comments__mount { min-height: 8rem; }
+.comments__loading {
+  color: var(--fg-faint);
+  font-size: var(--text-sm);
+  padding: 1.5rem 0;
+}
+/* giscus 가 주입하는 iframe 폭 보정 */
+.comments .giscus,
+.comments .giscus-frame { width: 100%; }
+.comments .giscus-frame { border: 0; color-scheme: normal; }
+
+/* --- 15. 유틸 ------------------------------------------------------------ */
 .muted { color: var(--fg-muted); }
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;

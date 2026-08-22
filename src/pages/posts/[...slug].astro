@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TableOfContents from '../../components/TableOfContents.astro';
+import Comments from '../../components/Comments.astro';
 import { SITE } from '../../consts.mjs';
 import { url, formatDate, isoDate, readingTime, slugify } from '../../utils.mjs';
 
@@ -99,6 +100,8 @@ const jsonLd = {
       </nav>
     </footer>
   </article>
+
+  <Comments />
 </BaseLayout>
 
 <script is:inline>

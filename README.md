@@ -150,6 +150,43 @@ npm run images:localize
 
 실패한 이미지는 원본 URL 을 그대로 두므로 여러 번 돌려도 안전합니다.
 
+## 댓글 (giscus)
+
+정적 사이트라 댓글 저장소가 없어서, GitHub Discussions 를 백엔드로 쓰는 **giscus** 를 붙여뒀습니다.
+`src/consts.mjs` 의 `SITE.giscus.enabled` 가 `false` 인 동안에는 아무것도 렌더되지 않으므로, 준비되면 켜기만 하면 됩니다.
+
+### 켜는 순서
+
+1. 블로그 저장소를 **public** 으로 만든다 (private 이면 방문자가 댓글을 달 수 없음)
+2. 저장소 **Settings → General → Features → Discussions** 체크
+3. [giscus 앱](https://github.com/apps/giscus) 설치 후 해당 저장소에 권한 부여
+4. [giscus.app](https://giscus.app) 에 저장소를 입력하면 `repoId` / `categoryId` 를 알려준다
+5. `src/consts.mjs` 에 값을 채우고 `enabled: true`
+
+```js
+giscus: {
+  enabled: true,
+  repo: 'winyvic/blog',
+  repoId: 'R_kgDO...',
+  category: 'Announcements',
+  categoryId: 'DIC_kwDO...',
+  mapping: 'pathname',
+}
+```
+
+> Discussions 카테고리는 `Announcements` 처럼 **아무나 새 글을 열 수 없는** 타입을 쓰는 걸 권장합니다(스팸 방지).
+
+### 구현 메모
+
+- 댓글 영역이 화면에 400px 이내로 들어올 때 스크립트를 불러옵니다 (`IntersectionObserver`). 초기 로딩에 giscus 비용이 얹히지 않습니다.
+- 테마 토글과 OS 다크모드 변경을 감지해 `postMessage` 로 giscus iframe 테마를 바꿉니다. 코드 하이라이팅과 맞추려고 다크는 `dark_dimmed` 를 씁니다.
+- 로딩 실패 시 문구만 남고 레이아웃은 깨지지 않습니다.
+- `data-strict="1"` 이라 `pathname` 이 정확히 일치하는 Discussion 에만 매핑됩니다.
+
+### 티스토리에 달려있던 기존 댓글
+
+이관하지 않았습니다. giscus 로 옮기면 전부 저장소 소유자 이름으로 재게시되어 원 작성자와 날짜가 사라지기 때문입니다. 각 글 하단의 "티스토리에서 옮겨온 글입니다" 링크로 원문(과 원 댓글)에 닿을 수 있습니다.
+
 ## 구조
 
 ```
