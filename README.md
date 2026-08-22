@@ -106,13 +106,18 @@ node scripts/tistory-to-md.mjs ~/Downloads/blog.xml --download
 
 변환이 끝나면 `redirects.json` 이 생깁니다. 기존 티스토리 URL(`/412`) → 새 경로(`/posts/...`) 매핑이라, 나중에 도메인을 옮길 때 리다이렉트 설정에 씁니다.
 
-## 브라우저 수집 JSON 으로 이관 (백업 XML 대안)
+## 이관 파이프라인 (실제로 쓴 순서)
 
-티스토리 백업 XML 없이, 공개된 블로그를 브라우저로 순회해 수집한 JSON 으로도 이관할 수 있습니다.
+티스토리 백업 XML 없이, 공개된 블로그를 브라우저로 순회해 수집한 JSON 으로 이관했습니다.
 
 ```bash
-node scripts/import-json.mjs swpro-posts.json --clean
+npm run import:json -- swpro-posts-v2.json --clean   # JSON → 마크다운 72편
+npm run infer:lang                                   # 코드블록 언어 자동 추론
+npm run polish                                       # 한글 강조 복구 + 흩어진 도식 묶기
+npm run build
 ```
+
+### `import-json.mjs`
 
 | 옵션 | 설명 |
 |---|---|
@@ -120,10 +125,27 @@ node scripts/import-json.mjs swpro-posts.json --clean
 | `--slug id\|title\|hybrid` | URL slug 생성 방식 (기본 `title`) |
 | `--clean` | 기존 마크다운을 지우고 새로 씀 |
 
-변환 후 본문 이미지는 아직 티스토리 CDN 을 가리킵니다. 로컬로 내려받으려면:
+카테고리는 `CATEGORY_MAP` 에서 정규화합니다 (`SPRING FRAMEWORK` → `Spring`, `카테고리 없음` → `기타` 등). 규칙을 바꾸려면 이 상수만 고치면 됩니다.
+
+### `infer-code-lang.mjs`
+
+티스토리 에디터가 `language-*` 클래스를 남기지 않아 하이라이팅이 안 되는 코드블록에 언어를 추론해 붙입니다. 확신이 없으면(점수 3점 미만) 표기하지 않습니다. `--dry` 로 미리 확인.
+
+### `polish-markdown.mjs`
+
+두 가지를 고칩니다.
+
+1. **한글 조사 앞 강조 깨짐** — CommonMark 규칙상 `**볼드**이라고` 는 닫는 `**` 뒤에 한글이 붙어 강조로 인식되지 않습니다. 해당 경우만 `<strong>` 태그로 치환합니다.
+2. **흩어진 도식** — 티스토리 에디터의 박스 도식은 `<div>` 여러 개라 문단으로 분해됩니다. 연속된 짧은 줄 뭉치(5줄 이상 + 도식 문자 2개 이상)를 코드 펜스로 묶습니다.
+
+`--dry`, `--no-diagram`, `--no-emphasis` 옵션으로 범위를 조절할 수 있습니다.
+
+### `localize-images.mjs`
+
+본문 이미지는 아직 티스토리 CDN(`blog.kakaocdn.net`)을 가리킵니다. 티스토리를 닫으실 계획이면 반드시 한 번 돌리세요.
 
 ```bash
-node scripts/localize-images.mjs
+npm run images:localize
 ```
 
 실패한 이미지는 원본 URL 을 그대로 두므로 여러 번 돌려도 안전합니다.

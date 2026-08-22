@@ -8,7 +8,11 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "import:tistory": "node scripts/tistory-to-md.mjs"
+    "import:tistory": "node scripts/tistory-to-md.mjs",
+    "import:json": "node scripts/import-json.mjs",
+    "polish": "node scripts/polish-markdown.mjs",
+    "infer:lang": "node scripts/infer-code-lang.mjs",
+    "images:localize": "node scripts/localize-images.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^7.0.7",
