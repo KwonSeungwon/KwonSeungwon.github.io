@@ -16,7 +16,7 @@ originalUrl: "https://www-swpro-com.tistory.com/7"
 
 그런데 왜 selelct문을 제외한 쿼리에서는 저 어노테이션이 필요한지는 조금 더 알아봐야 할 것 같다.
 
-```
+```java
 public interface TestRepo extends JpaRepository<Entity, String>, QuerydslPredicateExecutor<Entity> {
 
         void deleteById(String id);  //오류

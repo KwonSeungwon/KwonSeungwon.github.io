@@ -14,7 +14,7 @@ originalUrl: "https://www-swpro-com.tistory.com/73"
 
 대략 아래와 같은 클래스가 있을떄(보통 모델이나 뷰오브젝트 클래스)
 
-```
+```java
 //Lombok을 이용하여 Getter, Setter를 생략
 @Getter
 @Setter

@@ -26,7 +26,7 @@ FCM의 동작방식은 크게 세 단계로 나뉘는데, 처음 봤을때 왜 �
 2. 서버(백엔드)에서 FCM 서버로 "이 토큰한테 이 메시지 보내줘"라고 요청한다.
 3. FCM 서버가 해당 토큰에 매칭되는 기기를 찾아서 푸시알림을 전달한다.
 
-```
+```text
 앱 설치 → FCM 토큰 발급 → 서버에 토큰 저장
 서버에서 메시지 전송 요청 → FCM 서버 → 사용자 기기에 푸시알림 도착
 ```
@@ -64,7 +64,7 @@ admin.initializeApp({
 
 token 부분에 대상 기기의 FCM 토큰을 넣으면 해당 기기로 푸시알림이 간다. 꽤 심플한 구조인데, 실무에서는 여기에 추가적으로 토픽(Topic) 기능을 많이 쓴다.
 
-```
+```javascript
 // 토픽 기반 메시지 전송
 const topicMessage = {
   notification: {
@@ -91,7 +91,7 @@ VPAID는 <strong>Video Player-Ad Interface Definition</strong>의 약자다. 이
 
 VPAID의 동작은 플레이어와 광고 유닛(Ad Unit) 사이의 대화라고 생각하면 이해하기 쉬웠다. 플레이어가 광고 유닛을 로드하면, 광고 유닛은 VPAID에서 정의한 메서드와 이벤트를 통해 플레이어와 소통한다.
 
-```
+```text
 플레이어                    VPAID 광고 유닛
   │                              │
     │── initAd() ──────────────▶│  (광고 초기화)
@@ -111,7 +111,7 @@ VPAID의 동작은 플레이어와 광고 유닛(Ad Unit) 사이의 대화라고
 
 VPAID 광고 유닛은 보통 JavaScript로 작성되는데, 기본 골격을 간략화하면 아래와 같다.
 
-```html
+```javascript
 var VpaidAdUnit = function() {
   this.adDuration = 15;  // 15초짜리 광고
     this.adRemainingTime = 15;

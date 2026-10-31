@@ -14,7 +14,7 @@ Spirng JPA는 EntityRepository를 이용해 CRUD(생성,조회,수정,삭제)를
 
 딱히 어려운 부분은 없을 것 같아서 코드로 정리하자면 다음과 같다.
 
-```
+```java
 // import 생략
 // QuerydslPredicateExecutor은 QueryDsl을 사용하기 위해 상속해 둠
 public interface Entity extends JpaRepository<Entity, Long>, QuerydslPredicateExecutor<Entity> {

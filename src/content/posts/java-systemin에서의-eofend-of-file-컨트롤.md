@@ -18,7 +18,7 @@ originalUrl: "https://www-swpro-com.tistory.com/53"
 
 코드는 다음과 같다.
 
-```
+```java
 //BufferdReader 클래스의 경우
 BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
 String a;

@@ -28,7 +28,7 @@ MySQL에서 SQL을 실행하면 그 쿼리가 바로 실행되는 게 아니다.
 
 흐름을 간단하게 그려보면 이렇다.
 
-```
+```text
 SQL 입력
    ↓
 파서(Parser)            -- 문법 오류 체크, AST(추상 구문 트리) 생성
@@ -106,7 +106,7 @@ SELECT item_name,
   FROM Items;
 ```
 
-```
+```text
 -- EXPLAIN ANALYZE 결과
 -> Table scan on Items  (cost=10045.25 rows=98542) (actual time=0.042..1.318 rows=100000 loops=1)
 
@@ -134,7 +134,7 @@ SELECT item_name, year, price_tax_ex AS price
  WHERE year = 2001;
 ```
 
-```
+```text
 -- EXPLAIN ANALYZE 결과
 -> Table scan on Items  (actual time=0.041..0.809 rows=100000 loops=1)  -- 1번째
 -> Table scan on Items  (actual time=0.038..0.814 rows=100000 loops=1)  -- 2번째
@@ -152,7 +152,7 @@ SELECT item_name, year, price_tax_ex AS price
  WHERE year IN (1999, 2000, 2001);
 ```
 
-```
+```text
 -- EXPLAIN ANALYZE 결과
 -> Table scan on Items  (cost=10045.25 rows=98542) (actual time=0.041..1.124 rows=100000 loops=1)
 
@@ -202,7 +202,7 @@ SELECT prefecture, SUM(pop_men) AS pop_men, SUM(pop_wom) AS pop_wom
  GROUP BY prefecture;
 ```
 
-```
+```text
 -- EXPLAIN ANALYZE 결과
 -> Table scan on Population  (actual time=0.041..0.312 rows=200 loops=1)  -- 1번째 스캔
 -> Table scan on Population  (actual time=0.028..0.308 rows=200 loops=1)  -- 2번째 스캔
@@ -222,7 +222,7 @@ SELECT prefecture,
  GROUP BY prefecture;
 ```
 
-```
+```text
 -- EXPLAIN ANALYZE 결과
 -> Table scan on Population  (cost=22.70 rows=200) (actual time=0.031..0.198 rows=200 loops=1)
 
@@ -266,7 +266,7 @@ SELECT emp_name, '3개 이상을 겸무' AS team
   FROM Employees GROUP BY emp_name HAVING COUNT(*) >= 3;
 ```
 
-```
+```text
 -- EXPLAIN ANALYZE 결과
 -> Table scan on Employees  (actual time=0.031..0.042 rows=6 loops=1)  -- 1번째
     -> Aggregate using temporary table  (actual time=0.082..0.082 rows=3 loops=1)
@@ -291,7 +291,7 @@ SELECT emp_name,
  GROUP BY emp_name;
 ```
 
-```
+```text
 -- EXPLAIN ANALYZE 결과
 -> Table scan on Employees  (cost=0.85 rows=6) (actual time=0.031..0.041 rows=6 loops=1)
     -> Aggregate using temporary table  (actual time=0.108..0.108 rows=3 loops=1)
@@ -323,7 +323,7 @@ UNION / UNION ALL이 나쁜 게 아니라, 같은 테이블을 여러 번 스캔
 
 체크 순서를 정리하면 이렇다.
 
-```sql
+```text
 UNION / UNION ALL을 쓰려고 할 때
    ↓
 같은 테이블을 여러 번 보는 구조인가?

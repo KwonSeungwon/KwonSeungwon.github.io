@@ -16,7 +16,7 @@ originalUrl: "https://www-swpro-com.tistory.com/6"
 
 handlebar.js에서 이중포문을 돌릴 땐 이렇게 사용했는데,
 
-```
+```handlebars
 {{#each list}}
    {{#each list}}
       	<button>버튼</button>

@@ -12,7 +12,7 @@ originalUrl: "https://www-swpro-com.tistory.com/51"
 
 그래서 여러가지 방법을 찾아봤는데, 바보같이 assign, join, 연산자 등 별에 별 뻘짓을 다했었는데, 정답은 간단한 문제였다. 코드로 설명하면 다음과 같이 하면된다.
 
-```
+```javascript
 let objectCreater = (data) => {
     let result = {}; // 새로운 object 선언
     data.forEach(a => { // 반복문 순회하면서 동적인 key가진 object생성

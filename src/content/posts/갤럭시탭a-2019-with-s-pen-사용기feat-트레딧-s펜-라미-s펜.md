@@ -16,7 +16,7 @@ originalUrl: "https://www-swpro-com.tistory.com/29"
 
 결심이 서자마자 바로 구매했다.
 
-![내돈주고 샀다.jpg](/images/갤럭시탭a-2019-with-s-pen-사용기feat-트레딧-s펜-라미-s펜/01.jpg)
+![내돈주고 샀다.jpg](/images/갤럭시탭a-2019-with-s-pen-사용기feat-트레딧-s펜-라미-s펜/01.jpg)
 *내돈주고 샀다.jpg*
 
 케이스, 종이질감필름, 트레딧 S펜까지 구매했고 금액은 약 32만원 가량 쓴 것 같다.

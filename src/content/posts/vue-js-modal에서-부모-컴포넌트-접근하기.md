@@ -10,7 +10,7 @@ originalUrl: "https://www-swpro-com.tistory.com/80"
 
 최근 작업을 하다보니 팝업을 띄워서 작업하는 부분을 구현해야 할 일이 있었는데, 그때 부모 컴포넌트의 데이터를 가져올 때 생겼던 이슈에 대해서 정리해보려고 한다.
 
-![UI](/images/vue-js-modal에서-부모-컴포넌트-접근하기/01.png)
+![UI](/images/vue-js-modal에서-부모-컴포넌트-접근하기/01.png)
 *UI*
 
 대략 내가 구현했던 화면은 위 그림과 같았고, popup에서 특정 action시 mainview의 데이터를 수정해줘야 하는 기능이 필요했고, 코드는 대략 다음과 같은 구성이였다.

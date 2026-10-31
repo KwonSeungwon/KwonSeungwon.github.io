@@ -41,7 +41,7 @@ public void replaceTest() {
 
 replaceFirst는 처음 검색된 하나의 ,만을 /로 치환하였다. 여기서 문제는 replace와 replaceAll은 동일한 역할을 하는 것 같은데 왜 나눠져 있는걸까? 정답은 java API문서를 보면 알 수 있다.
 
-![](/images/java-문자열-치환replace-사용법-정리/01.png)
+![](/images/java-문자열-치환replace-사용법-정리/01.png)
 
 replaceAll과 replaceFirst는 첫 번째 인자값으로 정규식이란 것을 확인할 수 있다, 잠깐 replaceAll의 사용법을 응용해보자면 다음과 같이 쓸 수 있을 것 같다.
 

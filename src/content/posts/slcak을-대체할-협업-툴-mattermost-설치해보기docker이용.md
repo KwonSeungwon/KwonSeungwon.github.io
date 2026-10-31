@@ -35,7 +35,7 @@ newgrp docker
 
 위 명령어를 실행하면 패키지관리자 업데이트부터 도커설치부터 시작해주기 떄문에 사실 별로 어려울것도, 할 일도 없다. 그리고 다 실행된 것 같으면 다음명령어를 실행시켜서 docker가 실행중인지 확인
 
-```
+```bash
 ps -ef | grep docker
 ```
 
@@ -47,7 +47,7 @@ docker run --name mattermost-preview -d --publish 8065:8065 --add-host dockerhos
 
 위 명령어를 실행하기 전 주의할점은 8065포트를 사용하고 있는지 확인해야한다. (보통은 사용하지 않는 경우가 많겠지만..) 그래서 다음 명령어로 확인해준다.
 
-```
+```bash
  netstat -anp | grep LISTEN  // 사용중인 포트 모두표시
  netstat -anp | grep 8065 // 8065 포트 사용중인지 확인 LISTEN이 나오면 사용중인 것
 ```
@@ -56,11 +56,11 @@ docker run --name mattermost-preview -d --publish 8065:8065 --add-host dockerhos
 
 이후 설치가 완료되면 url에 localhost:포트번호를 입력하면 다음화면이 뜬다.
 
-![](/images/slcak을-대체할-협업-툴-mattermost-설치해보기docker이용/01.png)
+![](/images/slcak을-대체할-협업-툴-mattermost-설치해보기docker이용/01.png)
 
 + 추가적으로 mattermost를 서비스로 등록하고 서버가 시작 될 떄 실행되게 하려면 다음 과정을 수행하면 된다.
 
-```
+```bash
 $) cd /etc/systemd/system // 해당경로에 service 파일을 만들어줘야한다.
 $) vi mattermost.service // vi 편집기를 이용하거나 filezila를 이용해 다음 내용을 넣어준다.
 

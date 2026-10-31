@@ -14,7 +14,7 @@ originalUrl: "https://www-swpro-com.tistory.com/30"
 
 일단 API문서에는 substirng이 이렇게 정리되어있다.
 
-![substring](/images/java-문자열-자르기-2-substring-사용법/01.png)
+![substring](/images/java-문자열-자르기-2-substring-사용법/01.png)
 *substring*
 
 대충 String을 받아서 String을 리턴한다고 설명하는 것 같다.

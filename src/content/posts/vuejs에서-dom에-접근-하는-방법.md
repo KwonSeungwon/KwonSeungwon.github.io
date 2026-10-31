@@ -26,7 +26,7 @@ Vue를 이용해서 Front-End 개발 작업을 진행하다보면 특정 태그�
 
 해당 태그에 ref속성을 추가했다면 스크립트 코드에서는 $refs를 통해 접근하면 되겠다.
 
-```
+```javascript
 // 생략
 
 password : function() {

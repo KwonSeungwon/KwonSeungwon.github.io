@@ -12,7 +12,7 @@ originalUrl: "https://www-swpro-com.tistory.com/94"
 
 SAGA 패턴이란 걸 인지하게 된 건, [Elixir](https://elixir-lang.org/)의 [Exq](https://hexdocs.pm/exq/)라는 백그라운드 잡 처리 라이브러리를 살펴보면서였다. Exq에서 실패한 작업을 재시도하고, 보상 처리하는 구조를 보다 보니 "이거 분산 트랜잭션에서 쓰는 SAGA 패턴이랑 비슷한데?" 싶었고, 그때부터 본격적으로 파보게 됐다. 그래서 이번에 한번 정리해보려고 한다.
 
-*** 참고로 Elixir는 함수형 언어이고, Exq는 Elixir에서 지원하는 메시지 큐 라이브러리 중 하나다 (redis pub/sub 기반)**
+**\* 참고로 Elixir는 함수형 언어이고, Exq는 Elixir에서 지원하는 메시지 큐 라이브러리 중 하나다 (redis pub/sub 기반)**
 
 완전 깊게 파고드는 건 아니고, SAGA 패턴이 왜 필요한지, 어떤 방식이 있는지, 실무에서 어떤 점을 주의해야 하는지 정도를 중심으로 정리할 예정이다.
 

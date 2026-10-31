@@ -34,7 +34,7 @@ from tableA as a inner join tableB as b on a.id = b.aid;
 
 로 사용할 수 있고, 설명하자면 중요한 부분만 설명하자면
 
-from 절에서 tableA **as<strong> a </strong>inner join<strong>tableB</strong>as<strong>b </strong>on** a.id = b.aid
+from 절에서 tableA **as** a **inner join** tableB **as** b **on** a.id = b.aid
 
 여기서 as의 의미는 alias로 테이블명을 이제부터 별칭으로 사용하겠다는 의미가 된다.
 

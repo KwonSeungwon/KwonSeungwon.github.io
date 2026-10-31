@@ -67,7 +67,7 @@ es5에서 추가된 promise라는 기능을 이용하여 구현해 보았는데,
 
 다양한 브라우저를 지원하기 위해서는 promise보다는 콜백을 이용해야 하겠지만, 토이프로젝트를 진행한다면 promise나 async & await을 이용하는게 좋을 것 같다.
 
-***Rereference** : [https://developer.mozilla.org/ko/docs/Web/API/WindowTimers/setTimeout](https://developer.mozilla.org/ko/docs/Web/API/WindowTimers/setTimeout)*
+**Reference** : *[https://developer.mozilla.org/ko/docs/Web/API/WindowTimers/setTimeout](https://developer.mozilla.org/ko/docs/Web/API/WindowTimers/setTimeout)*
 
 *[https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Promise](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Promise)*
 

@@ -20,11 +20,11 @@ originalUrl: "https://www-swpro-com.tistory.com/26"
 
 명령어를 실행하면 다음과 같은 화면을 볼 수 있다.
 
-![](/images/톰캣-포트번호-오류-netstat명령어로-http-포트-종료하기/01.png)
+![](/images/톰캣-포트번호-오류-netstat명령어로-http-포트-종료하기/01.png)
 
 여기서 충돌메세지에 표시되는 포트번호를 찾아서... <strong>taskkill /f /pid pid번호</strong>형식으로 명령어를 날려주면..
 
-![](/images/톰캣-포트번호-오류-netstat명령어로-http-포트-종료하기/02.png)
+![](/images/톰캣-포트번호-오류-netstat명령어로-http-포트-종료하기/02.png)
 
 해당 포트를 가진 프로세스가 종료된다.
 

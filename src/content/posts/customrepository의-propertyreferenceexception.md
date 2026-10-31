@@ -12,7 +12,7 @@ originalUrl: "https://www-swpro-com.tistory.com/88"
 
 발생했던 오류메시지의 맨 아랫부분은 아래와 같고, 위쪽도 찬찬히 읽어보니 의존성, 빈생성을 실패했다는 걸 알 수 있었다.
 
-![](/images/customrepository의-propertyreferenceexception/01.png)
+![](/images/customrepository의-propertyreferenceexception/01.png)
 
 당시 코드 구성은 대략 다음과 같았다.
 
@@ -79,6 +79,6 @@ Jpa 고수분들은 이 코드만 봐도 뭐가 잘못된지 바로 알겠지만
 
 정답은 커스텀쿼리를 구현한 클래스인 <strong>SheetCustomRepo</strong>에 있었는데, 구현 클래스의 경우에는 클래스명이 <strong>Impl</strong>로 끝나야 한다는 것이였다.
 
-즉 **SheetCustomRepo<strong> -> </strong>SheetCustomRepoImpl**로 바꿔줘야 정상적으로 실행된다는 것이다..
+즉 **SheetCustomRepo** -> **SheetCustomRepoImpl**로 바꿔줘야 정상적으로 실행된다는 것이다..
 
 왜 그런지에 대해서는 나중에 공식문서를 읽고 정리 할 예정이고, 오랜시간을 사용한건 아니지만 시덥잖은 오류에 시간을 쓴게 좀 아쉬웠다.

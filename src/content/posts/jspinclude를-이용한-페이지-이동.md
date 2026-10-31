@@ -14,7 +14,7 @@ originalUrl: "https://www-swpro-com.tistory.com/77"
 
 먼저 코드는 다음과 같이 작성했다.
 
-```
+```html
 <!-- html 생략 -->
 <%@ include file="page.jsp" %> <!-- 정적인 화면은 이렇게썼다면 -->
 
@@ -31,6 +31,6 @@ originalUrl: "https://www-swpro-com.tistory.com/77"
 
 jsp:include같은 액션태그는 각각 다른 페이지가 동작한다고 보면 이해가 쉬울 것 같고, jsp:include같은 디렉티브의 경우에는 하나의 페이지가 모든 페이지의 정보를 포함하고 있는 형태라고 보면 이해가 될 것 같다.
 
-자세한 내용을 [https://dololak.tistory.com/515#](https://dololak.tistory.com/515#)​ 읽어보면 이해가 쉬울 것 같다.
+자세한 내용을 [https://dololak.tistory.com/515#](https://dololak.tistory.com/515#) 읽어보면 이해가 쉬울 것 같다.
 
 (사실 내가 따로 정리할까 했는데 다른 블로그들이 너무 정리가 잘되있어서 대충썼다.)

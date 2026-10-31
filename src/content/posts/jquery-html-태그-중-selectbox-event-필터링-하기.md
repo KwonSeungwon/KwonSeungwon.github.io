@@ -55,11 +55,11 @@ $('.head').on('change', function(event) {
 
 저 event라는 parameter을 log로 찍어보면 다음과 같다.
 
-![](/images/jquery-html-태그-중-selectbox-event-필터링-하기/01.png)
+![](/images/jquery-html-태그-중-selectbox-event-필터링-하기/01.png)
 
 여기서 주목해야할건 저 taget이라는 object다. target안의 값들 중 tagName란게 있다.
 
-![](/images/jquery-html-태그-중-selectbox-event-필터링-하기/02.png)
+![](/images/jquery-html-태그-중-selectbox-event-필터링-하기/02.png)
 
 tageName을 이용해서 이벤트가 발생한 대상 중 selectBox인 것만 걸러내는 코드를 작성하게 되면 다음과 같이 작성하면 된다.
 

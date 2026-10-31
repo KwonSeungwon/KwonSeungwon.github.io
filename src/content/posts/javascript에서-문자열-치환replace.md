@@ -55,7 +55,7 @@ console.log(str.replace(replaceRegExp('Test'), 'Pratice'));
 
 매번 replace를 사용할 때마다 찾아보는건 귀찮기 때문에 외우고 다니면서 사용하는게 좋을 것 같다.
 
-*<strong>참고 URL (R</strong>eference)*****
+**참고 URL (Reference)**
 
 [String.prototype.replace() replace() 메서드는 어떤 패턴에 일치하는 일부 또는 모든 부분이 교체된 새로운 문자열을 반환합니다. 그 패턴은 문자열이나 정규식(RegExp)이 될 수 있으며, 교체 문자열은 문자열이나 모든 매치 developer.mozilla.org](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/String/replace)
 
