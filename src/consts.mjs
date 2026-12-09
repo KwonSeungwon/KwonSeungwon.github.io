@@ -7,7 +7,8 @@
 export const SITE = {
   title: 'Share the knowledge',
   description: '백엔드 개발자의 기록. 서버, 데이터베이스, 그리고 매일의 삽질.',
-  author: 'winy.vic',
+  author: '권승원',
+  copyright: 'Kwonseungwon',
   // TODO: 본인 GitHub Pages 주소로 변경
   url: 'https://kwonseungwon.github.io',
   base: '/',
