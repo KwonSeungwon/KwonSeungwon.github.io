@@ -179,6 +179,14 @@ main { flex: 1 0 auto; padding-block: 3rem 5rem; }
 .site-nav a { text-decoration: none; }
 .site-nav a[aria-current='page'] { color: var(--fg); font-weight: 600; }
 
+/* 좁은 화면: 제목·토글을 첫 줄에, 메뉴를 둘째 줄에 둔다 */
+@media (max-width: 480px) {
+  .site-header__inner { flex-wrap: wrap; column-gap: 0.75rem; row-gap: 0; padding-block: 0.5rem; }
+  .site-title { margin-right: auto; }
+  .theme-toggle { order: 1; }
+  .site-nav { order: 2; flex-basis: 100%; margin-left: 0; }
+}
+
 .site-footer {
   border-top: 1px solid var(--border-soft);
   padding-block: 2rem 3rem;
@@ -194,6 +202,7 @@ main { flex: 1 0 auto; padding-block: 3rem 5rem; }
   border: 1px solid var(--border);
   border-radius: var(--radius);
   width: 2rem; height: 2rem;
+  flex-shrink: 0;
   display: grid; place-items: center;
   cursor: pointer;
   color: var(--fg-muted);
