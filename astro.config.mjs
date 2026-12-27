@@ -12,7 +12,11 @@ export default defineConfig({
   site: SITE.url,
   base: SITE.base,
   trailingSlash: 'ignore',
-  integrations: [mdx(), sitemap()],
+  integrations: [
+    mdx(),
+    // 태그 페이지는 글 목록만 있어 사이트맵에서 뺀다
+    sitemap({ filter: (page) => !page.includes('/tags/') }),
+  ],
   markdown: {
     shikiConfig: {
       themes: { light: 'github-light', dark: 'github-dark-dimmed' },

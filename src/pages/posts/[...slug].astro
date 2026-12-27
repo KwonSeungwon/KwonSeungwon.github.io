@@ -45,7 +45,7 @@ const jsonLd = {
   modifiedTime={isoDate(post.data.updatedDate ?? post.data.pubDate)}
   narrow
 >
-  <set:html slot="head" value={`<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`} />
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
 
   <article>
     <header class="post-header">
