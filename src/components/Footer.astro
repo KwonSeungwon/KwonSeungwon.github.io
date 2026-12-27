@@ -7,6 +7,7 @@ const year = new Date().getFullYear();
   <div class="wrap site-footer__inner">
     <span>© {year} {SITE.copyright}</span>
     <span class="muted">·</span>
+    <a href={url('/privacy')}>개인정보처리방침</a>
     <a href={url('/rss.xml')}>RSS</a>
     {SITE.social.github && <a href={SITE.social.github} rel="me noopener">GitHub</a>}
   </div>
